@@ -92,6 +92,10 @@ h1, h2, h3, h4, h5, h6 {
     background-size: 48px 48px;
     mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
     opacity: .5;
+    animation: gridDrift 45s linear infinite;
+}
+@keyframes gridDrift {
+    to { background-position: 48px 48px; }
 }
 .bg-glow { opacity: 0; transition: opacity 1s var(--ease); }
 .bg-glow.visible { opacity: 1; }
@@ -181,6 +185,16 @@ body.light-mode .theme-toggle .moon { display: none; }
     font-weight: 700;
     letter-spacing: -1px;
     margin-bottom: 22px;
+    background: linear-gradient(90deg, var(--text) 12%, var(--accent) 50%, var(--accent-soft) 62%, var(--text) 92%);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: nameShimmer 7s linear infinite;
+}
+@keyframes nameShimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 300% center; }
 }
 .hero-sub {
     max-width: 560px;
@@ -282,6 +296,19 @@ body.light-mode .theme-toggle .moon { display: none; }
 .project-body ul li span { color: var(--muted); }
 .project-links { display: flex; gap: 14px; font-size: 13px; margin-top: 4px; }
 
+/* grey pill for project status ("might revisit", "untapped concept", ...) */
+.tag-status {
+    align-self: flex-start;
+    font-size: 11px;
+    letter-spacing: .04em;
+    color: var(--muted);
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
 /* ============ ZERONET ============ */
 .zeronet-grid { align-items: stretch; }
 .zeronet-status { display: flex; flex-direction: column; }
@@ -296,6 +323,30 @@ body.light-mode .theme-toggle .moon { display: none; }
 .zeronet-status .svc-ok { color: var(--text); }
 .zeronet-status .svc-pending { color: var(--accent); font-size: 13px; }
 .zeronet-status a { font-size: 13px; }
+
+/* horizontal semaphore (red -> amber -> green) with a live sweep */
+.status-label {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+}
+.semaphore { position: relative; display: inline-flex; gap: 5px; align-items: center; }
+.sem-cell { width: 11px; height: 11px; border-radius: 3px; }
+.sem-red { background: #ff5d5d; }
+.sem-amber { background: #ffd23f; }
+.sem-green { background: #38c172; }
+.sem-sweep {
+    position: absolute; inset: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent);
+    mix-blend-mode: overlay;
+    animation: semSweep 3.2s ease-in-out infinite;
+}
+@keyframes semSweep {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(320%); }
+}
 
 /* ============ SOCIALS / CONNECT ============ */
 .socials {
@@ -352,7 +403,9 @@ body.light-mode .theme-toggle .moon { display: none; }
     .nav-link { display: block; width: 100%; }
 
     .nav-toggle { display: flex; }
-    .nav-actions .theme-toggle { order: 3; }
+    .nav-actions .theme-toggle { order: 1; }
+    .nav-actions .anim-toggle { order: 2; }
+    .nav-actions .nav-toggle { order: 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -360,6 +413,10 @@ body.light-mode .theme-toggle .moon { display: none; }
     .reveal { opacity: 1; transform: none; }
     html { scroll-behavior: auto; }
 }
+
+/* manual "disable animations" (low-end PC toggle) */
+body.no-anim * { animation: none !important; transition: none !important; }
+body.no-anim .reveal { opacity: 1; transform: none; }
 
 /* ============ REDIRECT PAGES ============ */
 .redirect-main {
@@ -441,7 +498,7 @@ body.light-mode .theme-toggle .moon { display: none; }
     width: 42px; height: 42px; border-radius: 50%;
     border: 1px solid var(--border); background: var(--card);
     color: var(--text); font-size: 22px; line-height: 1;
-    cursor: pointer; z-index: 5;
+    cursor: pointer; z-index: 20;
     display: grid; place-items: center;
     box-shadow: var(--shadow);
     transition: transform .2s var(--ease), border-color .25s var(--ease), color .25s var(--ease), background .25s var(--ease);
@@ -503,11 +560,27 @@ body.light-mode .theme-toggle .moon { display: none; }
 
 @media (max-width: 760px) {
     .carousel-viewport { height: 220px; }
-    .featured-slide { height: 200px; }
+    .featured-slide {
+        height: 200px;
+        margin-top: -100px;   /* center in the 200px-tall slide */
+    }
     .featured-body { display: none; }
-    .featured-thumb { flex: 0 0 auto; height: 100%; }
-    #carNext { right: 6px; }
-    #carPrev { left: 6px; }
+    .featured-thumb {
+        flex: 1 1 auto;
+        width: 100%;
+        height: 100%;
+        background: var(--bg-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .featured-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;   /* show the whole image, don't crop it */
+    }
+    #carNext { right: 8px; }
+    #carPrev { left: 8px; }
     .see-all-wrap .btn { min-width: 0; }
     .mobile-details { display: block; }
 }

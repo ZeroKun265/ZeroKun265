@@ -42,6 +42,9 @@
                 <svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10ZM12 1a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1Zm0 20a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1ZM4.22 4.22a1 1 0 0 1 1.42 0l.7.7a1 1 0 0 1-1.42 1.42l-.7-.7a1 1 0 0 1 0-1.42Zm13.44 13.44a1 1 0 0 1 1.42 0l.7.7a1 1 0 0 1-1.42 1.42l-.7-.7a1 1 0 0 1 0-1.42ZM1 12a1 1 0 0 1 1 1h1a1 1 0 0 1 0-2h-1a1 1 0 0 1-1 1ZM21 12a1 1 0 0 1-1 1h-1a1 1 0 0 1 0-2h1a1 1 0 0 1 1 1ZM4.22 19.78a1 1 0 0 1 0-1.42l.7-.7a1 1 0 0 1 1.42 1.42l-.7.7a1 1 0 0 1-1.42 0Zm13.44-13.44a1 1 0 0 1 0-1.42l.7-.7a1 1 0 0 1 1.42 1.42l-.7.7a1 1 0 0 1-1.42 0Z"/></svg>
                 <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
             </button>
+            <button id="anim-toggle" class="theme-toggle" aria-label="Disable animations" title="Toggle animations" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 3a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h1v10H6a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1H5V7h1V4a1 1 0 0 0-1-1Zm12 0a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h1v10h-1a1 1 0 1 0 0 2h1a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1h-1V7h1a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1Z"/></svg>
+            </button>
             <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
@@ -247,7 +250,16 @@
                     <a class="btn btn-primary" href="https://status.zerokun265.com" target="_blank" rel="noopener">status.zerokun265.com ↗</a>
                 </div>
                 <div class="card zeronet-status" aria-label="Service status">
-                    <div class="status-row"><span class="status-dot online"></span><span>Online</span><a class="status-link" href="https://status.zerokun265.com" target="_blank" rel="noopener">View all ↗</a></div>
+                    <div class="status-row">
+                        <div class="semaphore" aria-hidden="true">
+                            <span class="sem-cell sem-red"></span>
+                            <span class="sem-cell sem-amber"></span>
+                            <span class="sem-cell sem-green"></span>
+                            <span class="sem-sweep"></span>
+                        </div>
+                        <span class="status-label">Uptime</span>
+                        <a class="status-link" href="https://status.zerokun265.com" target="_blank" rel="noopener">View all ↗</a>
+                    </div>
                     <div class="status-divider"></div>
                     <ul>
                         <li><span class="svc">Status page</span><span class="svc-ok">status.zerokun265.com</span></li>
@@ -276,7 +288,7 @@
     </section>
 
     <footer class="footer">
-        <p>© <span id="year"></span> Davide Maria Giambirtone (ZeroKun265) · made myself with HTML, CSS &amp; JS</p>
+        <p>© <span id="year"></span> Davide Maria Giambirtone (ZeroKun265)</p>
         <p class="footer-alt"><a href="privacy.html">Privacy</a> · <a href="blog.html">Blog</a></p>
     </footer>
 

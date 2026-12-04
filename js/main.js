@@ -31,6 +31,20 @@
         applyTheme(body.classList.contains("light-mode") ? "dark" : "light");
     });
 
+    /* ---------- ANIMATIONS TOGGLE ---------- */
+    const animBtn = document.getElementById("anim-toggle");
+    function applyAnim(off) {
+        body.classList.toggle("no-anim", off);
+        try { localStorage.setItem("zk265-anim", off ? "off" : "on"); } catch (e) {}
+        if (animBtn) animBtn.setAttribute("aria-pressed", String(off));
+    }
+    let animStored = null;
+    try { animStored = localStorage.getItem("zk265-anim"); } catch (e) {}
+    applyAnim(animStored === "off");
+    if (animBtn) animBtn.addEventListener("click", function () {
+        applyAnim(!body.classList.contains("no-anim"));
+    });
+
     /* ---------- MOBILE NAV ---------- */
     const navToggle = document.getElementById("nav-toggle");
     const navLinks = document.getElementById("navLinks");
@@ -152,9 +166,22 @@
         }).join('');
     }
     function renderTags(tags) {
-        return (tags || []).map(function (t) {
-            return '<li><span>Made with</span>' + t + '</li>';
-        }).join('');
+        tags = tags || [];
+        var out = [];
+        if (tags[0]) {
+            out.push('<li><span>Made with</span>' + tags[0] + '</li>');
+        }
+        for (var i = 1; i < tags.length; i++) {
+            var t = tags[i];
+            // A time-looking value (digits, ~, or day/hr/hour) is shown as a
+            // "Time" row; anything else is a status, rendered as a grey pill.
+            if (/(~|\d|day|hr|hour|wk|week)/i.test(t)) {
+                out.push('<li><span>Time</span>' + t + '</li>');
+            } else {
+                out.push('<li class="tag-status">' + t + '</li>');
+            }
+        }
+        return out.join('');
     }
     function projectCard(p) {
         return '<article class="project-card">' +
