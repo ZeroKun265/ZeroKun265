@@ -14,9 +14,9 @@
 
 /* ---- shared palette (kept light on purpose, no over-polish) ---- */
 :root {
-    --accent: #ff9d3f;
-    --accent-soft: #ffb466;
-    --hover: #ffd299;
+    --accent: #c76bff;
+    --accent-soft: #e0a6ff;
+    --hover: #e9b6ff;
     --radius: 16px;
     --radius-sm: 10px;
 }
@@ -31,7 +31,9 @@ body.dark-mode {
     --card-2: #1b2029;
     --border: rgba(255, 255, 255, 0.08);
     --nav-bg: rgba(11, 13, 17, 0.72);
-    --glow-1: rgba(255, 157, 63, 0.16);
+    --accent: #c76bff;
+    --hover: #e9b6ff;
+    --glow-1: rgba(199, 107, 255, 0.18);
     --glow-2: rgba(120, 140, 255, 0.12);
     --shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.6);
 }
@@ -46,7 +48,9 @@ body.light-mode {
     --card-2: #fbfaf6;
     --border: rgba(20, 24, 32, 0.1);
     --nav-bg: rgba(246, 245, 241, 0.72);
-    --glow-1: rgba(255, 150, 40, 0.22);
+    --accent: #9b2fe0;
+    --hover: #7e1fb5;
+    --glow-1: rgba(155, 47, 224, 0.22);
     --glow-2: rgba(90, 120, 255, 0.14);
     --shadow: 0 10px 30px -14px rgba(30, 40, 70, 0.25);
 }
@@ -199,7 +203,7 @@ body.light-mode .theme-toggle .moon { display: none; }
 }
 .btn:hover { transform: translateY(-2px); color: var(--text); }
 .btn-primary {
-    background: var(--accent); color: #1a1206;
+    background: var(--accent); color: #210735;
     box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 .btn-primary:hover { box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--accent) 80%, transparent); }
