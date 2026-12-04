@@ -87,6 +87,188 @@
         sections.forEach(function (s) { spy.observe(s); });
     }
 
+    /* ---------- PROJECTS ---------- */
+    // Edit this array to add / change projects.
+    // `favorite: true` puts the project in the featured carousel.
+    const ALL_PROJECTS = [
+      {
+        title: "BugCatcher",
+        img: "assets/bug-catcher.png",
+        blurb: "A 2D point-and-click game I made in a single day for ZenoJam 5 (May 2022).",
+        tags: ["Godot Engine", "~12h"],
+        links: [{ text: "Itch.io", href: "https://zerokun265.itch.io/bugcatcher" }],
+        favorite: true,
+      },
+      {
+        title: "Sun Core",
+        img: "assets/sun-core.png",
+        blurb: "A 2D platformer / rage game I made in 3 days for the Ludum Dare 48 jam (April 2021). Intended to be annoyingly hard.",
+        tags: ["Pygame (Python)", "~50h"],
+        links: [{ text: "Itch.io", href: "https://zerokun265.itch.io/sun-core" }],
+        favorite: true,
+      },
+      {
+        title: "Totem of Dying",
+        img: "assets/totem-of-dying.png",
+        blurb: "A Fabric Minecraft mod that adds a 'Totem of Dying' to the game (October 2022), inspired by a YouTube comment.",
+        tags: ["Fabric · Java", "<1 day"],
+        links: [
+          { text: "GitHub", href: "https://github.com/ZeroKun265/Totem_Of_Dying" },
+          { text: "CurseForge", href: "https://www.curseforge.com/minecraft/mc-mods/totem-of-dying" },
+        ],
+        favorite: true,
+      },
+      {
+        title: "Copper Rings",
+        img: "assets/copper-rings.png",
+        blurb: "A Fabric Minecraft mod that adds copper rings for bonus effects on the player (October 2022). A cool concept I never fully explored.",
+        tags: ["Fabric · Java", "Untapped concept"],
+        links: [
+          { text: "GitHub", href: "https://github.com/ZeroKun265/CopperRings" },
+          { text: "CurseForge", href: "https://www.curseforge.com/minecraft/mc-mods/copper-rings" },
+        ],
+        favorite: true,
+      },
+      {
+        title: "Ip Updater",
+        img: "assets/ip-updater.png",
+        blurb: "A poor man's attempt at recreating a DDNS system (June 2022). Useful background tooling for the self-hosting hobby.",
+        tags: ["Python", "Might revisit"],
+        links: [{ text: "GitHub", href: "https://github.com/ZeroKun265/ip-updater" }],
+        favorite: true,
+      },
+      {
+        title: "Custom Bash Echo Generator",
+        img: "assets/custom-bash-echo-generator.png",
+        blurb: "A very poor man's way of generating coloured terminal text on the fly (July 2021). Terminal aesthetics over function.",
+        tags: ["Python", "Gag, but useful"],
+        links: [{ text: "GitHub", href: "https://github.com/ZeroKun265/custom-bash-echo-generator" }],
+        favorite: false,
+      },
+    ];
+
+    function renderLinks(links) {
+        return (links || []).map(function (l) {
+            return '<a href="' + l.href + '" target="_blank" rel="noopener">' + l.text + ' ↗</a>';
+        }).join('');
+    }
+    function renderTags(tags) {
+        return (tags || []).map(function (t) {
+            return '<li><span>Made with</span>' + t + '</li>';
+        }).join('');
+    }
+    function projectCard(p) {
+        return '<article class="project-card">' +
+            '<div class="project-thumb"><img src="' + p.img + '" alt="' + p.title + '"></div>' +
+            '<div class="project-body">' +
+            '<h3>' + p.title + '</h3>' +
+            '<p>' + p.blurb + '</p>' +
+            '<ul>' + renderTags(p.tags) + '</ul>' +
+            '<div class="project-links">' + renderLinks(p.links) + '</div>' +
+            '</div></article>';
+    }
+    function featuredCard(p) {
+        return '<article class="featured-slide">' +
+            '<div class="featured-thumb"><img src="' + p.img + '" alt="' + p.title + '"></div>' +
+            '<div class="featured-body">' +
+            '<span class="featured-tag">Featured project</span>' +
+            '<h3>' + p.title + '</h3>' +
+            '<p>' + p.blurb + '</p>' +
+            '<ul>' + renderTags(p.tags) + '</ul>' +
+            '<div class="project-links">' + renderLinks(p.links) + '</div>' +
+            '</div></article>';
+    }
+
+    /* Featured favorites carousel (only shows if there are >= 2 favourites) */
+    (function initCarousel() {
+        const track = document.getElementById("carouselTrack");
+        const dotsWrap = document.getElementById("carDots");
+        const carousel = document.getElementById("carousel");
+        if (!track || !carousel) return;
+
+        const slides = ALL_PROJECTS.filter(function (p) { return p.favorite; });
+        if (slides.length < 2) {
+            carousel.style.display = "none";
+            return;
+        }
+
+        let current = 0, timer = null;
+
+        function goTo(i) {
+            current = (i + slides.length) % slides.length;
+            Array.prototype.forEach.call(track.children, function (c, idx) {
+                c.classList.toggle("active", idx === current);
+            });
+            Array.prototype.forEach.call(dotsWrap.children, function (d, idx) {
+                d.classList.toggle("active", idx === current);
+            });
+        }
+        function startAuto() { stopAuto(); timer = setInterval(function () { goTo(current + 1); }, 6000); }
+        function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
+
+        track.innerHTML = slides.map(featuredCard).join('');
+        dotsWrap.innerHTML = slides.map(function (_, i) {
+            return '<button class="carousel-dot' + (i === 0 ? " active" : "") + '" data-i="' + i + '" aria-label="Go to slide ' + (i + 1) + '"></button>';
+        }).join('');
+        Array.prototype.forEach.call(dotsWrap.children, function (d, idx) {
+            d.addEventListener("click", function () { goTo(idx); startAuto(); });
+        });
+
+        document.getElementById("carPrev").addEventListener("click", function () { goTo(current - 1); startAuto(); });
+        document.getElementById("carNext").addEventListener("click", function () { goTo(current + 1); startAuto(); });
+        carousel.addEventListener("mouseenter", stopAuto);
+        carousel.addEventListener("mouseleave", startAuto);
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft") { goTo(current - 1); startAuto(); }
+            if (e.key === "ArrowRight") { goTo(current + 1); startAuto(); }
+        });
+
+        startAuto();
+    })();
+
+    /* "See all" button — reveals the full project grid below the carousel */
+    (function initSeeAll() {
+        const grid = document.getElementById("allProjectsGrid");
+        const btn = document.getElementById("seeAllBtn");
+        if (!grid || !btn) return;
+        grid.innerHTML = ALL_PROJECTS.map(projectCard).join('');
+        btn.addEventListener("click", function () {
+            const expand = !grid.classList.contains("is-open");
+            grid.classList.toggle("is-open", expand);
+            btn.textContent = expand ? "Show less" : "See all projects";
+        });
+    })();
+
+    /* ---------- PUBLICATIONS ---------- */
+    // Edit this array to add / change your publications.
+    const PUBLICATIONS = [
+      {
+        title: "[Add your publication here]",
+        venue: "venue / year",
+        link: "#",
+        desc: "A short line describing what it was about and your role in it.",
+      },
+      {
+        title: "[Another publication]",
+        venue: "venue / year",
+        link: "#",
+        desc: "A short line describing what it was about and your role in it.",
+      },
+    ];
+    function pubHTML(p) {
+        const href = (p.link && p.link !== "#") ? '<a href="' + p.link + '" target="_blank" rel="noopener">view ↗</a>' : "";
+        return '<article class="pub-card">' +
+            '<h3>' + p.title + '</h3>' +
+            (p.venue ? '<div class="pub-meta">' + p.venue + (href ? ' · ' + href : '') + '</div>' : '') +
+            (p.desc ? '<p>' + p.desc + '</p>' : '') +
+            '</article>';
+    }
+    (function initPubs() {
+        const list = document.getElementById("pubList");
+        if (!list) return;
+        list.innerHTML = PUBLICATIONS.map(pubHTML).join('');
+    })();
+
     /* ---------- FOOTER YEAR ---------- */
     const yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = new Date().getFullYear();

@@ -32,6 +32,7 @@
             <a href="#about" class="nav-link">About</a>
             <a href="#engineering" class="nav-link">Engineering</a>
             <a href="#projects" class="nav-link">Projects</a>
+            <a href="#publications" class="nav-link">Publications</a>
             <a href="#zeronet" class="nav-link">ZeroNet</a>
             <a href="#connect" class="nav-link">Connect</a>
         </nav>
@@ -107,7 +108,21 @@
             <div class="panel-head"><span class="k">03</span><h2>Projects</h2></div>
             <p class="panel-sub">A grab bag of things I made — games, mods, and little utilities. Nothing fancy, mostly just curiosity with a deadline attached.</p>
 
-            <div class="projects">
+            <!-- Featured favorites carousel -->
+            <div class="carousel" id="carousel">
+                <button class="carousel-arrow" id="carPrev" type="button" aria-label="Previous project">‹</button>
+                <div class="carousel-viewport">
+                    <div class="carousel-track" id="carouselTrack"></div>
+                </div>
+                <button class="carousel-arrow" id="carNext" type="button" aria-label="Next project">›</button>
+                <div class="carousel-dots" id="carDots" aria-label="Project selection"></div>
+            </div>
+
+            <div class="see-all-wrap">
+                <button class="btn btn-ghost" id="seeAllBtn" type="button">See all projects</button>
+            </div>
+
+            <div class="projects" id="allProjectsGrid">
                 <!-- BugCatcher -->
                 <article class="project-card">
                     <div class="project-thumb"><img src="assets/bug-catcher.png" alt="BugCatcher"></div>
@@ -212,9 +227,16 @@
             </p>
         </section>
 
+        <!-- ---------- PUBLICATIONS ---------- -->
+        <section class="panel reveal" id="publications">
+            <div class="panel-head"><span class="k">04</span><h2>Publications</h2></div>
+            <p class="panel-sub">A few small papers and write-ups. Nothing ground-breaking, just things I worked on along the way.</p>
+            <div class="pub-list" id="pubList"></div>
+        </section>
+
         <!-- ---------- ZERONET ---------- -->
         <section class="panel reveal" id="zeronet">
-            <div class="panel-head"><span class="k">04</span><h2>ZeroNet</h2></div>
+            <div class="panel-head"><span class="k">05</span><h2>ZeroNet</h2></div>
             <div class="grid-2 zeronet-grid">
                 <div class="card">
                     <p><strong>ZeroNet</strong> is my self-hosted personal cloud and homelab infrastructure.</p>
@@ -237,7 +259,7 @@
 
     <!-- ---------- CONNECT ---------- -->
     <section class="panel reveal" id="connect">
-        <div class="panel-head"><span class="k">05</span><h2>Connect</h2></div>
+        <div class="panel-head"><span class="k">06</span><h2>Connect</h2></div>
         <p class="panel-sub">Feel free to reach out for anything — questions, ideas, or just to say hi.</p>
         <div class="socials">
             <a class="social" href="mailto:zerokunbusiness@gmail.com"><span class="social-name">Email</span><span class="social-handle">zerokunbusiness@gmail.com</span></a>
