@@ -343,5 +343,5 @@
 
     /* age pill — born Jan 1st 2005 */
     const ageEl = document.getElementById("age-pill");
-    if (ageEl) ageEl.textContent = new Date().getFullYear() - 2005;
+    if (ageEl) ageEl.textContent = (new Date().getFullYear() - 2005) + " years old";
 })();
