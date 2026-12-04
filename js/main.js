@@ -88,7 +88,6 @@
     }
 
     /* ---------- PROJECTS ---------- */
-    // Edit this array to add / change projects.
     // `favorite: true` puts the project in the featured carousel.
     const ALL_PROJECTS = [
       {
@@ -180,35 +179,75 @@
     }
 
     /* Featured favorites carousel (only shows if there are >= 2 favourites) */
+    /* Featured favorites carousel — a stacked deck: the current project sits
+       centred and full-size, neighbours peek out on each side, smaller and
+       faded. Slides glide between positions via a CSS transform transition. */
     (function initCarousel() {
         const track = document.getElementById("carouselTrack");
         const dotsWrap = document.getElementById("carDots");
         const carousel = document.getElementById("carousel");
+        const details = document.getElementById("mobileDetails");
         if (!track || !carousel) return;
 
         const slides = ALL_PROJECTS.filter(function (p) { return p.favorite; });
         if (slides.length < 2) {
             carousel.style.display = "none";
+            if (details) details.style.display = "none";
             return;
         }
 
         let current = 0, timer = null;
 
+        // Reposition every slide relative to `current`.
+        function layout() {
+            const vp = carousel.parentElement;
+            const stageW = vp.offsetWidth;
+            const sw = Math.min(520, stageW * 0.72);          // active card width
+            const overlap = sw * 0.28;                        // how much neighbours overlap
+            document.documentElement.style.setProperty("--sw", sw + "px");
+
+            // Iterate the actual slide elements in the track (not the data array).
+            Array.prototype.forEach.call(track.children, function (el, idx) {
+                const r = idx - current;
+                const style = el.style;
+                if (r === 0) {
+                    style.transform = "translateX(0) scale(1)";
+                    style.zIndex = String(slides.length + 1);
+                    style.opacity = "1";
+                    el.classList.remove("is-far");
+                } else {
+                    const side = r > 0 ? 1 : -1;
+                    // shift past the half-width so it overlaps, then shrink it
+                    style.transform = "translateX(" + (side * (sw * 0.5 + overlap)) + "px) scale(0.84)";
+                    style.zIndex = String(Math.max(1, Math.min(slides.length, 6 - Math.abs(r))));
+                    style.opacity = Math.abs(r) > 1 ? "0" : "0.55";
+                    el.classList.toggle("is-far", Math.abs(r) > 1);
+                }
+            });
+        }
+
         function goTo(i) {
             current = (i + slides.length) % slides.length;
-            Array.prototype.forEach.call(track.children, function (c, idx) {
-                c.classList.toggle("active", idx === current);
-            });
+            layout();
             Array.prototype.forEach.call(dotsWrap.children, function (d, idx) {
                 d.classList.toggle("active", idx === current);
             });
+            if (details) {
+                const p = slides[current];
+                details.innerHTML =
+                    '<h3>' + p.title + '</h3>' +
+                    '<p class="md-desc">' + p.blurb + '</p>' +
+                    '<ul>' + renderTags(p.tags) + '</ul>' +
+                    '<div class="project-links">' + renderLinks(p.links) + '</div>';
+            }
         }
+
         function startAuto() { stopAuto(); timer = setInterval(function () { goTo(current + 1); }, 6000); }
         function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
 
         track.innerHTML = slides.map(featuredCard).join('');
         dotsWrap.innerHTML = slides.map(function (_, i) {
-            return '<button class="carousel-dot' + (i === 0 ? " active" : "") + '" data-i="' + i + '" aria-label="Go to slide ' + (i + 1) + '"></button>';
+            return '<button class="carousel-dot" data-i="' + i + '" aria-label="Go to slide ' + (i + 1) + '"></button>';
         }).join('');
         Array.prototype.forEach.call(dotsWrap.children, function (d, idx) {
             d.addEventListener("click", function () { goTo(idx); startAuto(); });
@@ -223,6 +262,8 @@
             if (e.key === "ArrowRight") { goTo(current + 1); startAuto(); }
         });
 
+        window.addEventListener("resize", function () { layout(); });
+        layout();          // place slides immediately — fixes blank first load
         startAuto();
     })();
 
