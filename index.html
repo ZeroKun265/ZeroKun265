@@ -1,55 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
-<meta charset="UTF-8">
-<title>ZeroKun265</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="styles/style.css">
-<link rel="me" href="https://mastodon.uno/@zerokun265">
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons&text=home,edit,description,groups,lock,close" rel="stylesheet"> 
-<script defer src="js/script.js"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ZeroKun265 — Davide Maria Giambirtone</title>
+    <meta name="description" content="Personal site of Davide 'ZeroKun265' Giambirtone — Mechanical Engineering student at Politecnico di Milano, with a soft spot for Python, Linux and self-hosting.">
+    <link rel="me" href="https://mastodon.uno/@zerokun265">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/style.css">
+</head>
 
 <body class="dark-mode">
-    <div id="top-bar"></div>
-    <div id="side-menu"></div>
-        <div class="content">
-            <div class="centered-because-center-tag-is-deprecated-smh test"><br/>Hi, I'm <b>Davide Maria Giambirtone</b> <i>(aka ZeroKun265)</i>, i'm studying to be a mechanical engineer and i also have experience in a lot of things 'IT'<br/>Please take a look around!</div>
-            <br/>
-            <div class="card">
-                <div class="centered-because-center-tag-is-deprecated-smh"><h2>About Me</h2></div>
-                <div class="row">
-                    <div class="column">
-                        <ul>
-                            <li>🎓 I Study Mechanical Engineering at <a href="https://polimi.it">Politecnico di Milano</a></li>
-                            <li>🌐 Italian and English speaker, proficient in both</li>
-                            <li>🇮🇹 Born, Raised and Lived in Italy <i>(yes i wave my hands when i talk)</i></li>
-        
-                        </ul>
-                    </div>
-                    <div class="column">
-                        <ul>
-                            <li>👨‍💻 Coding, Scripting and Automation mainly in Python, and some other languages <i>sprinkled around ;)</i></li>
-                            <li>🐧 Love for the Linux environment <i>(arch btw)</i> and the FOSS community and philosophy</li>
-                            <li>💻 Experience with IT systems and Linux based systems</li>
-                        </ul>
-                    </div>
-                </div>                
+    <!-- faint background texture / glow -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow glow-1" aria-hidden="true"></div>
+    <div class="bg-glow glow-2" aria-hidden="true"></div>
+
+    <!-- ---------- NAV ---------- -->
+    <header class="nav" id="nav">
+        <a href="#hero" class="nav-logo">
+            <img src="assets/icon.png" alt="" class="nav-logo-icon">
+            <span class="nav-logo-text">ZeroKun265</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#engineering" class="nav-link">Engineering</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#zeronet" class="nav-link">ZeroNet</a>
+            <a href="#connect" class="nav-link">Connect</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark mode" title="Toggle theme">
+                <svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10ZM12 1a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1Zm0 20a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1ZM4.22 4.22a1 1 0 0 1 1.42 0l.7.7a1 1 0 0 1-1.42 1.42l-.7-.7a1 1 0 0 1 0-1.42Zm13.44 13.44a1 1 0 0 1 1.42 0l.7.7a1 1 0 0 1-1.42 1.42l-.7-.7a1 1 0 0 1 0-1.42ZM1 12a1 1 0 0 1 1 1h1a1 1 0 0 1 0-2h-1a1 1 0 0 1-1 1ZM21 12a1 1 0 0 1-1 1h-1a1 1 0 0 1 0-2h1a1 1 0 0 1 1 1ZM4.22 19.78a1 1 0 0 1 0-1.42l.7-.7a1 1 0 0 1 1.42 1.42l-.7.7a1 1 0 0 1-1.42 0Zm13.44-13.44a1 1 0 0 1 0-1.42l.7-.7a1 1 0 0 1 1.42 1.42l-.7.7a1 1 0 0 1-1.42 0Z"/></svg>
+                <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+            </button>
+            <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ---------- HERO ---------- -->
+        <section class="hero reveal" id="hero">
+            <div class="hero-eyebrow"><span class="dot"></span> ciao — I'm ZeroKun265</div>
+            <h1 class="hero-title">Davide<br>Maria Giambirtone</h1>
+            <p class="hero-sub">
+                Mechanical Engineering student at <a href="https://polimi.it" target="_blank" rel="noopener">Politecnico di Milano</a>.
+                I like designing things in CAD, automating stuff in Python, and keeping my own little server farm running.
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">See my work</a>
+                <a href="#connect" class="btn btn-ghost">Say hi</a>
             </div>
-            <div class="card">
-                <div class="centered-because-center-tag-is-deprecated-smh"><h2>You might want to check out:</h2></div>
-                <div class="row centered-because-center-tag-is-deprecated-smh">
-                    <div class="column">
-                        <h3><a href="blog.html">My blog</a></h3>
-                    </div>
-                    <div class="column">
-                        <h3><a href="socials-contacts.html">My Socials</a></h3>
-                    </div>
-                    <div class="column">
-                        <h3><a href="projects.html">My Projects</a></h3>
-                    </div>
+            <div class="hero-scrollhint">scroll ↓</div>
+        </section>
+
+        <!-- ---------- ABOUT ---------- -->
+        <section class="panel reveal" id="about">
+            <div class="panel-head"><span class="k">01</span><h2>About</h2></div>
+            <div class="grid-2">
+                <div class="card">
+                    <p>By day I'm wrestling with thermodynamics, mechanics and a fair amount of maths, working towards becoming a <strong>mechanical engineer</strong>. I'm the kind of person who'll still be fiddling with a problem after the lecture is over.</p>
+                    <p>🇮🇹 Italian, born/raised in Italy. Bilingual in Italian and English. Yes, I wave my hands around when I talk.</p>
+                </div>
+                <div class="card">
+                    <p>By hobby I'm deep in tech: <strong>coding and scripting</strong> (mostly Python), automating my own workflows, and just generally tinkering with computers.</p>
+                    <p>🐧 A big fan of <strong>Linux</strong> (Arch, obviously) and the FOSS philosophy. I like systems I understand and control, not boxes I'm locked out of.</p>
                 </div>
             </div>
-            
-        </div> 
-    </div>
+        </section>
+
+        <!-- ---------- ENGINEERING ---------- -->
+        <section class="panel reveal" id="engineering">
+            <div class="panel-head"><span class="k">02</span><h2>Mechanical Engineering</h2></div>
+            <div class="grid-2">
+                <div class="card">
+                    <p>I'm currently studying <strong>Mechanical Engineering at the Politecnico di Milano</strong>. It's challenging, humbling and exactly where I want to be.</p>
+                    <p>My interests sit at the intersection of <em>design, thermal and manufacturing</em> — taking an idea, modelling it, and seeing whether it can actually be built.</p>
+                    <p class="muted small">I'll be adding specific course projects and my thesis here as they happen.</p>
+                </div>
+                <div class="card">
+                    <h3>What I'm working with</h3>
+                    <ul class="tags">
+                        <li>CAD / 3D modelling</li>
+                        <li>FEA &amp; simulation</li>
+                        <li>Thermodynamics</li>
+                        <li>Manufacturing / machining</li>
+                        <li>Mathematics</li>
+                        <li>Technical drawing</li>
+                    </ul>
+                    <p class="muted small">More specifics to come — this section is a living thing.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- PROJECTS ---------- -->
+        <section class="panel reveal" id="projects">
+            <div class="panel-head"><span class="k">03</span><h2>Projects</h2></div>
+            <p class="panel-sub">A grab bag of things I made — games, mods, and little utilities. Nothing fancy, mostly just curiosity with a deadline attached.</p>
+
+            <div class="projects">
+                <!-- BugCatcher -->
+                <article class="project-card">
+                    <div class="project-thumb"><img src="assets/bug-catcher.png" alt="BugCatcher"></div>
+                    <div class="project-body">
+                        <h3>BugCatcher</h3>
+                        <p>A 2D point-and-click game I made in a single day for <strong>ZenoJam 5</strong> (May 2022). A 24-hour fun experiment, nothing more.</p>
+                        <ul>
+                            <li><span>Made with</span> <a href="https://godotengine.org" target="_blank" rel="noopener">Godot Engine</a></li>
+                            <li><span>Time</span> ~12h</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://zerokun265.itch.io/bugcatcher" target="_blank" rel="noopener">Itch.io ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Sun Core -->
+                <article class="project-card">
+                    <div class="project-thumb"><img src="assets/sun-core.png" alt="Sun Core"></div>
+                    <div class="project-body">
+                        <h3>Sun Core</h3>
+                        <p>A 2D platformer / rage game made in 3 days for the <strong>Ludum Dare 48</strong> jam (April 2021). Intended to be annoyingly hard.</p>
+                        <ul>
+                            <li><span>Made with</span> <a href="https://www.pygame.org/news" target="_blank" rel="noopener">Pygame</a> (Python)</li>
+                            <li><span>Time</span> ~50h</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://zerokun265.itch.io/sun-core" target="_blank" rel="noopener">Itch.io ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Totem Of Dying -->
+                <article class="project-card">
+                    <div class="project-thumb"><img src="assets/totem-of-dying.png" alt="Totem Of Dying"></div>
+                    <div class="project-body">
+                        <h3>Totem Of Dying</h3>
+                        <p>A Fabric Minecraft mod that adds a "Totem of Dying" to the game, inspired by a random YouTube comment (Oct 2022).</p>
+                        <ul>
+                            <li><span>Made with</span> <a href="https://fabricmc.net/" target="_blank" rel="noopener">Fabric</a> — Java</li>
+                            <li><span>Time</span> Less than a day</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/ZeroKun265/Totem_Of_Dying" target="_blank" rel="noopener">GitHub ↗</a>
+                            <a href="https://www.curseforge.com/minecraft/mc-mods/totem-of-dying" target="_blank" rel="noopener">CurseForge ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Copper Rings -->
+                <article class="project-card">
+                    <div class="project-thumb"><img src="assets/copper-rings.png" alt="Copper Rings"></div>
+                    <div class="project-body">
+                        <h3>Copper Rings</h3>
+                        <p>A Fabric Minecraft mod adding copper rings that grant bonus effects to the player (Oct 2022). A cool concept I never fully explored.</p>
+                        <ul>
+                            <li><span>Made with</span> <a href="https://fabricmc.net/" target="_blank" rel="noopener">Fabric</a> — Java</li>
+                            <li><span>Status</span> Untapped concept</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/ZeroKun265/CopperRings" target="_blank" rel="noopener">GitHub ↗</a>
+                            <a href="https://www.curseforge.com/minecraft/mc-mods/copper-rings" target="_blank" rel="noopener">CurseForge ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Ip Updater -->
+                <article class="project-card">
+                    <div class="project-thumb"><img src="assets/ip-updater.png" alt="Ip Updater"></div>
+                    <div class="project-body">
+                        <h3>Ip Updater</h3>
+                        <p>A poor man's attempt at recreating a DDNS system (June 2022). Useful background tooling for the self-hosting hobby.</p>
+                        <ul>
+                            <li><span>Made with</span> Python</li>
+                            <li><span>Status</span> Might revisit</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/ZeroKun265/ip-updater" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Custom Bash Echo Generator -->
+                <article class="project-card">
+                    <div class="project-thumb"><img src="assets/custom-bash-echo-generator.png" alt="Custom Bash Echo Generator"></div>
+                    <div class="project-body">
+                        <h3>Custom Bash Echo Generator</h3>
+                        <p>A very poor man's way of generating coloured terminal text on the fly (July 2021). Terminal aesthetics over function, honestly.</p>
+                        <ul>
+                            <li><span>Made with</span> Python</li>
+                            <li><span>Status</span> Gag, but useful</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/ZeroKun265/custom-bash-echo-generator" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <p class="panel-sub">
+                There's more scattered around — check <a href="https://github.com/ZeroKun265" target="_blank" rel="noopener">my GitHub</a> or the <a href="#connect">socials</a> for updates.
+            </p>
+        </section>
+
+        <!-- ---------- ZERONET ---------- -->
+        <section class="panel reveal" id="zeronet">
+            <div class="panel-head"><span class="k">04</span><h2>ZeroNet</h2></div>
+            <div class="grid-2 zeronet-grid">
+                <div class="card">
+                    <p><strong>ZeroNet</strong> is my self-hosted personal cloud and homelab infrastructure.</p>
+                    <p>Right now it runs on Oracle servers — not quite the "build it yourself in your bedroom" homelab I'm dreaming of, but it's all mine and I understand every part of it. Once I've got my own hardware it's going to get properly messy.</p>
+                    <p class="muted small">Running a few services, some public, some not. Status and links are here:</p>
+                    <a class="btn btn-primary" href="https://status.zerokun265.com" target="_blank" rel="noopener">status.zerokun265.com ↗</a>
+                </div>
+                <div class="card zeronet-status" aria-label="Service status">
+                    <div class="status-row"><span class="status-dot online"></span><span>Online</span><a class="status-link" href="https://status.zerokun265.com" target="_blank" rel="noopener">View all ↗</a></div>
+                    <div class="status-divider"></div>
+                    <ul>
+                        <li><span class="svc">Status page</span><span class="svc-ok">status.zerokun265.com</span></li>
+                        <li><span class="svc">Blog</span><a href="blog.html">blog.zerokun265.com</a></li>
+                        <li><span class="svc">Personal cloud</span><span class="svc-pending">in progress</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ---------- CONNECT ---------- -->
+    <section class="panel reveal" id="connect">
+        <div class="panel-head"><span class="k">05</span><h2>Connect</h2></div>
+        <p class="panel-sub">Feel free to reach out for anything — questions, ideas, or just to say hi.</p>
+        <div class="socials">
+            <a class="social" href="mailto:zerokunbusiness@gmail.com"><span class="social-name">Email</span><span class="social-handle">zerokunbusiness@gmail.com</span></a>
+            <a class="social" href="https://t.me/ZeroKun265" target="_blank" rel="noopener"><span class="social-name">Telegram</span><span class="social-handle">@ZeroKun265</span></a>
+            <a class="social" href="https://x.com/ZeroKun265" target="_blank" rel="noopener"><span class="social-name">Twitter / X</span><span class="social-handle">@ZeroKun265</span></a>
+            <a class="social" href="https://www.youtube.com/@zerokun2655" target="_blank" rel="noopener"><span class="social-name">YouTube</span><span class="social-handle">@zerokun2655</span></a>
+            <a class="social" href="https://www.reddit.com/user/ZeroKun265/" target="_blank" rel="noopener"><span class="social-name">Reddit</span><span class="social-handle">u/ZeroKun265</span></a>
+            <a class="social" href="https://www.twitch.tv/zerokun265" target="_blank" rel="noopener"><span class="social-name">Twitch</span><span class="social-handle">zerokun265</span></a>
+            <a class="social" href="https://github.com/ZeroKun265" target="_blank" rel="noopener"><span class="social-name">GitHub</span><span class="social-handle">@ZeroKun265</span></a>
+            <a class="social" href="https://mastodon.uno/@zerokun265" target="_blank" rel="noopener"><span class="social-name">Mastodon</span><span class="social-handle">@zerokun265@mastodon.uno</span></a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© <span id="year"></span> Davide Maria Giambirtone (ZeroKun265) · made myself with HTML, CSS &amp; JS</p>
+        <p class="footer-alt"><a href="privacy.html">Privacy</a> · <a href="blog.html">Blog</a></p>
+    </footer>
+
+    <script src="js/main.js" defer></script>
 </body>
-</html> 
+</html>
