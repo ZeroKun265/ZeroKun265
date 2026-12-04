@@ -309,6 +309,19 @@ body.light-mode .theme-toggle .moon { display: none; }
     text-transform: uppercase;
 }
 
+/* small grey age pill under the hero name */
+.hero-age-pill {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .04em;
+    color: var(--muted);
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin: 8px 0 0;
+}
+
 /* ============ ZERONET ============ */
 .zeronet-grid { align-items: stretch; }
 .zeronet-status { display: flex; flex-direction: column; }
@@ -324,28 +337,25 @@ body.light-mode .theme-toggle .moon { display: none; }
 .zeronet-status .svc-pending { color: var(--accent); font-size: 13px; }
 .zeronet-status a { font-size: 13px; }
 
-/* horizontal semaphore (red -> amber -> green) with a live sweep */
+/* 3 round indicator lights — normally grey, pulse one after another, looping */
 .status-label {
     font-family: var(--font-head);
     font-weight: 600;
     font-size: 14px;
     color: var(--text);
 }
-.semaphore { position: relative; display: inline-flex; gap: 5px; align-items: center; }
-.sem-cell { width: 11px; height: 11px; border-radius: 3px; }
-.sem-red { background: #ff5d5d; }
-.sem-amber { background: #ffd23f; }
-.sem-green { background: #38c172; }
-.sem-sweep {
-    position: absolute; inset: 0;
-    border-radius: 3px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent);
-    mix-blend-mode: overlay;
-    animation: semSweep 3.2s ease-in-out infinite;
+.semaphore { display: inline-flex; gap: 6px; align-items: center; }
+.sem-cell {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--muted);
 }
-@keyframes semSweep {
-    0% { transform: translateX(-120%); }
-    100% { transform: translateX(320%); }
+.sem-cell:nth-child(1) { animation: semBlink 2.4s ease-in-out infinite; }
+.sem-cell:nth-child(2) { animation: semBlink 2.4s ease-in-out infinite .8s; }
+.sem-cell:nth-child(3) { animation: semBlink 2.4s ease-in-out infinite 1.6s; }
+@keyframes semBlink {
+    0%, 100% { background: var(--muted); box-shadow: none; transform: scale(1); }
+    15% { background: var(--accent); transform: scale(1.25); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 35%, transparent); }
+    35% { background: var(--muted); transform: scale(1); box-shadow: none; }
 }
 
 /* ============ SOCIALS / CONNECT ============ */

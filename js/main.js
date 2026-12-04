@@ -340,4 +340,8 @@
     /* ---------- FOOTER YEAR ---------- */
     const yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    /* age pill — born Jan 1st 2005 */
+    const ageEl = document.getElementById("age-pill");
+    if (ageEl) ageEl.textContent = new Date().getFullYear() - 2005;
 })();
