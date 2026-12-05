@@ -311,22 +311,38 @@
     // Edit this array to add / change your publications.
     const PUBLICATIONS = [
       {
-        title: "[Add your publication here]",
-        venue: "venue / year",
-        link: "#",
-        desc: "A short line describing what it was about and your role in it.",
+        title: "Raccolta report di esperienze su Abaqus",
+        titleEn: "Collection of Abaqus experience reports",
+        venue: "Progettazione Assistita dal Calcolatore (PAC) · 22/01/2026",
+        link: "https://drive.google.com/file/d/1n-wGr2zpaQRjHxlv4qUlk2341tfnMGmU/view?usp=sharing",
+        desc: "Three finite-element simulations built with Abaqus for the PAC course, during my third year (2025/26). The first report was done with Andrea Fornaro; the second with Andrea Fornaro and Alessio Curti.",
       },
       {
-        title: "[Another publication]",
-        venue: "venue / year",
-        link: "#",
-        desc: "A short line describing what it was about and your role in it.",
+        title: "Campo elettrico di un dielettrico intrinsecamente polarizzato",
+        titleEn: "Electric field of an intrinsically polarized dielectric",
+        venue: "Fondamenti di Fisica Sperimentale · 24/05/2024",
+        link: "https://drive.google.com/file/d/15wcAiSr90dsUTYtHogcwIcPMXfteMUqJ/view?usp=sharing",
+        desc: "A graded course project for Fondamenti di Fisica Sperimentale, worth extra credit toward the grade. Worked in a group with Angelica Fiora, Andrea Fornaro, Daniele Franceschini, Andrea Galimberti and Matteo Garbelli.",
+      },
+      {
+        title: "Analisi teorica della Forza di Gravità in un Universo Parallelo",
+        titleEn: "Theoretical analysis of the force of gravity in a parallel universe",
+        venue: "Fondamenti di Fisica Sperimentale · 02/04/2024",
+        link: "https://drive.google.com/file/d/1Q9WvbDwRk2teFF7XMWlpi6zFgQj412O7/view?usp=sharing",
+        desc: "A theoretical course project for Fondamenti di Fisica Sperimentale, exploring gravity under modified assumptions. Completed with Angelica Fiora, Daniele Franceschini, Andrea Galimberti, Matteo Garbelli and Davide Maria Giambirtone.",
+      },
+      {
+        title: "Studio qualitativo della caduta di un grave da altitudine elevata con coefficiente di attrito viscoso variabile",
+        titleEn: "Qualitative study of free-fall from high altitude with variable viscous friction coefficient",
+        venue: "Fondamenti di Fisica Sperimentale · 14/03/2024",
+        link: "https://drive.google.com/file/d/1oCXo26rrcYlB7tMVAFVApO1p89YWHXrb/view?usp=drive_link",
+        desc: "A personal project built from the RedBull Stratos free-fall data, modelling the fall of a body from high altitude with a variable viscous drag coefficient. Built in my second year — not polished, but a solid early learning exercise for someone who had only done one year of engineering so far.",
       },
     ];
     function pubHTML(p) {
         const href = (p.link && p.link !== "#") ? '<a href="' + p.link + '" target="_blank" rel="noopener">view ↗</a>' : "";
         return '<article class="pub-card">' +
-            '<h3>' + p.title + '</h3>' +
+            '<h3>' + p.title + (p.titleEn ? '<div class="pub-en">' + p.titleEn + '</div>' : '') + '</h3>' +
             (p.venue ? '<div class="pub-meta">' + p.venue + (href ? ' · ' + href : '') + '</div>' : '') +
             (p.desc ? '<p>' + p.desc + '</p>' : '') +
             '</article>';
