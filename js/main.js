@@ -336,7 +336,7 @@
         titleEn: "Qualitative study of free-fall from high altitude with variable viscous friction coefficient",
         venue: "Fondamenti di Fisica Sperimentale · 14/03/2024",
         link: "https://drive.google.com/file/d/1oCXo26rrcYlB7tMVAFVApO1p89YWHXrb/view?usp=drive_link",
-        desc: "A personal project built from the RedBull Stratos free-fall data, modelling the fall of a body from high altitude with a variable viscous drag coefficient. Built in my second year — not polished, but a solid early learning exercise for someone who had only done one year of engineering so far.",
+        desc: "A personal project built from the RedBull Stratos free-fall data, modelling the fall of a body from high altitude with a variable viscous drag coefficient, together with Andrea Fornaro. Built in my second year — not polished, but a solid early learning exercise for someone who had only done one year of engineering so far.",
       },
     ];
     function pubHTML(p) {
